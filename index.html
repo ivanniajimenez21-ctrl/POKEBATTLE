@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PokéBattle: crea entrenadores, arma equipos y combate Pokémon.">
+  <title>PokéBattle | Arena Pokémon</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" data-view="perfiles" aria-label="PokéBattle, ir a perfiles">
+      <span class="brand-mark">P</span><span>Poké<span class="brand-accent">Battle</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Menú principal">
+      <button type="button" class="nav-button active" data-view="perfiles">Perfiles</button>
+      <button type="button" class="nav-button" data-view="equipos">Equipos</button>
+      <button type="button" class="nav-button" data-view="buscar">Pokédex</button>
+      <button type="button" class="nav-button" data-view="duelo">Duelo</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="app-message" class="notice" role="status" aria-live="polite"></div>
+
+    <section id="vista-perfiles" class="view">
+      <div class="page-heading">
+        <div><p class="eyebrow">BIENVENIDO A LA ARENA</p><h1>Entrenadores</h1>
+          <p class="muted">Creá tu perfil para guardar tus equipos y tu récord de combate.</p></div>
+      </div>
+      <div class="two-column">
+        <div>
+          <h2>Perfiles guardados</h2>
+          <div id="lista-perfiles" class="card-list"></div>
+        </div>
+        <form id="form-perfil" class="panel">
+          <h2>Crear entrenador</h2>
+          <label for="nombre-perfil">Nombre del entrenador</label>
+          <input id="nombre-perfil" name="nombre" type="text" minlength="3" maxlength="20" required autocomplete="off" placeholder="Ej. Ash" aria-describedby="nombre-perfil-ayuda">
+          <p id="nombre-perfil-ayuda" class="field-help">Entre 3 y 20 caracteres, sin repetir un nombre existente.</p>
+          <p id="nombre-perfil-error" class="field-error" role="alert"></p>
+          <button class="button primary" type="submit">Crear perfil</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="vista-equipos" class="view" hidden>
+      <div class="page-heading"><div><p class="eyebrow">TU COLECCIÓN</p><h1>Mis equipos</h1>
+        <p id="perfil-activo-equipos" class="muted">Seleccioná un perfil para administrar sus equipos.</p></div></div>
+      <div class="two-column">
+        <div><h2>Equipos creados</h2><div id="lista-equipos" class="card-list"></div></div>
+        <form id="form-equipo" class="panel">
+          <h2>Crear equipo</h2>
+          <label for="nombre-equipo">Nombre del equipo</label>
+          <input id="nombre-equipo" name="nombre" type="text" maxlength="30" required placeholder="Ej. Los campeones">
+          <p class="field-help">El nombre debe ser único dentro de tu perfil.</p>
+          <p id="nombre-equipo-error" class="field-error" role="alert"></p>
+          <button class="button primary" type="submit">Crear equipo</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="vista-buscar" class="view" hidden>
+      <div class="page-heading"><div><p class="eyebrow">POKÉDEX</p><h1>Buscar Pokémon</h1>
+        <p class="muted">Buscá por nombre o número y agregalo a uno de tus equipos.</p></div></div>
+      <form id="form-busqueda" class="search-form">
+        <label class="sr-only" for="busqueda-pokemon">Nombre o número del Pokémon</label>
+        <input id="busqueda-pokemon" name="busqueda" type="search" required placeholder="Ej. Pikachu o 25">
+        <button class="button primary" type="submit">Buscar Pokémon</button>
+      </form>
+      <p id="busqueda-pokemon-error" class="field-error search-error" role="alert"></p>
+      <p id="mensaje-busqueda" class="muted" role="status" aria-live="polite"></p>
+      <div id="resultado-pokemon"></div>
+    </section>
+
+    <section id="vista-duelo" class="view" hidden>
+      <div class="page-heading"><div><p class="eyebrow">COMBATE POR TURNOS</p><h1>Duelo Pokémon</h1>
+        <p class="muted">Elegí un equipo y enfrentate a un rival controlado por la computadora.</p></div></div>
+      <div id="seleccion-equipo" class="panel">
+        <h2>Preparar combate</h2>
+        <label for="equipo-duelo">Tu equipo</label>
+        <select id="equipo-duelo"><option value="">Seleccioná un equipo</option></select>
+        <p id="equipo-duelo-error" class="field-error" role="alert"></p>
+        <p class="field-help">El equipo debe tener al menos un Pokémon. Se utilizarán hasta seis.</p>
+        <button type="button" id="iniciar-duelo" class="button primary">Iniciar duelo</button>
+      </div>
+      <div id="arena-duelo" hidden>
+        <div class="battle-grid">
+          <article class="battle-side"><h2 class="side-label">TU EQUIPO</h2><div id="pokemon-jugador"></div></article>
+          <article class="battle-side rival"><h2 class="side-label">EQUIPO RIVAL</h2><div id="pokemon-rival"></div></article>
+        </div>
+        <div class="panel battle-controls">
+          <h2 id="turno-titulo">Elegí un movimiento</h2>
+          <div id="movimientos-jugador" class="move-grid"></div>
+        </div>
+        <div id="registro-batalla" class="battle-log" role="log" aria-live="polite"></div>
+        <div id="resultado-duelo"></div>
+        <button type="button" id="nuevo-duelo" class="button secondary" hidden>Preparar otro duelo</button>
+      </div>
+    </section>
+  </main>
+
+  <footer><p>PokéBattle · Entrená, combatí y convertite en campeón.</p><p class="footer-small">Datos Pokémon proporcionados por PokéAPI.</p></footer>
+</body>
+</html>
