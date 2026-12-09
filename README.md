@@ -2,7 +2,7 @@
 
 **Opción escogida:** Opción A: PokéBattle.
 
-**Repositorio público de GitHub:** [PEGAR AQUÍ EL ENLACE REAL DEL REPOSITORIO]
+**Repositorio público de GitHub:** https://github.com/ivanniajimenez21-ctrl/POKEBATTLE
 
 ## Descripción
 Aplicación web de una sola página para crear perfiles de entrenadores, armar equipos Pokémon con datos de la PokéAPI y combatir por turnos contra una IA. No tiene backend: todo se guarda en `localStorage`.
